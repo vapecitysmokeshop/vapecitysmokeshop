@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Vape City Smoke Shop — Ontario, OH</title>
+  <meta name="description" content="Vape City Smoke Shop in Ontario, Ohio. Curbside pickup launching soon. Open daily.">
+  <link rel="stylesheet" href="/css/style.css"/>
+  <meta name="robots" content="index,follow"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Vape City Smoke Shop",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2072 Walker Lake Rd",
+      "addressLocality": "Ontario",
+      "addressRegion": "OH",
+      "postalCode": "44906"
+    },
+    "telephone": "419-709-8931",
+    "email": "vapecityontario@gmail.com",
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"22:00"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="/img/logo.svg" alt="Vape City Smoke Shop logo" width="240" height="64"/>
+      <h1><span style="color:#1e73ff;">Vape City</span> Smoke Shop</h1>
+    </div>
+  </header>
+  <main>
+    <div class="pill">Curbside Pickup Launching Soon</div>
+    <div id="countdown" class="countdown" aria-live="polite">Loading…</div>
+
+    <div class="card">
+      <h3>Get Notified</h3>
+      <form id="subscribeForm" action="/subscribe" method="POST" onsubmit="return subscribe(event)">
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email address"/>
+        <button type="submit">Notify Me</button>
+      </form>
+      <p id="subMsg" class="meta" style="display:none;margin-top:10px;">Thanks! You're on the list.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Store Info</h3>
+        <p><strong>Vape City Smoke Shop</strong><br/>
+           <a href="https://maps.google.com/?q=2072%20Walker%20Lake%20Rd%2C%20Ontario%2C%20OH%2044906" target="_blank" rel="noopener">📍 2072 Walker Lake Rd, Ontario, OH 44906</a><br/>
+           <a href="tel:4197098931">📞 419-709-8931</a><br/>
+           <a href="mailto:vapecityontario@gmail.com">✉️ vapecityontario@gmail.com</a></p>
+        <p>Status: <span id="openStatus" class="status">Loading…</span></p>
+      </section>
+
+      <section class="card">
+        <h3>Hours</h3>
+        <ul style="list-style:none;padding-left:0;margin:0;line-height:1.9">
+          <li>Monday: 9:00 AM – 10:00 PM</li>
+          <li>Tuesday: 9:00 AM – 10:00 PM</li>
+          <li>Wednesday: 9:00 AM – 10:00 PM</li>
+          <li>Thursday: 9:00 AM – 10:00 PM</li>
+          <li>Friday: 9:00 AM – 10:00 PM</li>
+          <li>Saturday: 9:00 AM – 10:00 PM</li>
+          <li>Sunday: 10:00 AM – 10:00 PM</li>
+        </ul>
+        <p class="meta">Age 21+ only. ID required.</p>
+      </section>
+    </div>
+  </main>
+  <footer>© <span id="yr"></span> Vape City Smoke Shop</footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    async function subscribe(e){
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const res = await fetch(form.action, { method:'POST', body: fd });
+      if(res.ok) document.getElementById('subMsg').style.display='block';
+      form.reset();
+      return false;
+    }
+  </script>
+  <script src="/js/countdown.js" defer></script>
+  <script src="/js/status.js" defer></script>
+</body>
+</html>

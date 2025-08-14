@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 480 128'>
+<rect rx='16' width='480' height='128' fill='#1e73ff' opacity='.08'/>
+<g fill='#1e73ff' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='700'>
+<text x='18' y='78' font-size='48'>Vape City</text>
+</g>
+<g fill='#111' font-family='Arial, Helvetica, sans-serif'>
+<text x='290' y='78' font-size='34'>Smoke Shop</text>
+</g>
+</svg>

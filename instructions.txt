@@ -1,0 +1,20 @@
+Deploy to Render
+1) Create GitHub repo `vapecitysmokeshop` and upload all files.
+2) In Render: New → Web Service → Connect GitHub → choose repo.
+   Build: npm install
+   Start: npm start
+3) Environment variables:
+   SESSION_SECRET=(random)
+   ADMIN_USER=vapecityontario@gmail.com
+   ADMIN_PASS=VapeCity2025!
+   CONTACT_EMAIL=vapecityontario@gmail.com
+   BASE_URL=https://vapecitysmokeshop.com
+   STORE_NAME=Vape City Smoke Shop
+   STORE_PHONE=419-709-8931
+   STORE_EMAIL=vapecityontario@gmail.com
+   STORE_ADDRESS=2072 Walker Lake Rd, Ontario, OH 44906
+   STORE_CITY=Ontario
+   STORE_STATE=OH
+   STORE_ZIP=44906
+4) Add Custom Domain in Render: vapecitysmokeshop.com and follow DNS steps.
+Admin: /admin/login
